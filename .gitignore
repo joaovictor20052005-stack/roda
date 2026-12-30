@@ -1,0 +1,6 @@
+node_modules/
+data/
+*.log
+.cache/
+dist/
+desktop/link/cloudflared.exe

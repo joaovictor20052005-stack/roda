@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Claude - teste</title>
+<style>
+body{margin:0;height:100vh;overflow:hidden;background:#17121f;color:#f3e9dc;font:17px/1.45 "Segoe UI",sans-serif}
+svg{position:absolute;inset:0;width:100%;height:100%}
+div{position:absolute;left:0;right:0;bottom:0;padding:14px 22px 16px;background:#120d18e8}
+b{color:#ffd45e} p{margin:0 0 6px} small{color:#c9bccf}
+</style>
+<!-- A lua vermelha no centro é o que o teste procura na imagem que chega aos outros. -->
+<svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+<rect width="800" height="560" fill="#2a1a33"/><g fill="#f3e9dc"><circle cx="90" cy="70" r="2"/><circle cx="210" cy="130" r="1.500"/><circle cx="640" cy="60" r="2"/><circle cx="720" cy="170" r="1.500"/><circle cx="150" cy="220" r="1.500"/><circle cx="560" cy="110" r="1.500"/></g>
+<circle cx="400" cy="270" r="135" fill="#5a1f33"/><circle cx="400" cy="270" r="105" fill="#e8241c"/>
+<path d="M0 420L120 300 210 390 300 330 400 430 520 320 640 400 720 310 800 380V560H0z" fill="#1c1226"/>
+<path d="M575 400V250h18v-22h14v22h16v-22h14v22h16v-22h14v22h18v150z" fill="#0f0a16"/><path d="M616 400v-46a16 16 0 0 1 32 0v46z" fill="#ffb347"/><rect x="600" y="285" width="10" height="20" fill="#ffb347"/><rect x="654" y="285" width="10" height="20" fill="#ffb347"/></svg>
+<div><p><b>Cena <span id="n">1</span>: a torre da lua vermelha.</b> A porta range e uma luz se move lá dentro.</p>
+<small>1) Entrar em silêncio &nbsp; 2) Acender a lanterna &nbsp; 3) Dar a volta na torre</small></div>
+<script>
+const c = new AudioContext(), o = c.createOscillator(), g = c.createGain();
+g.gain.value = .05; o.frequency.value = 2000; o.connect(g).connect(c.destination); o.start();
+let x = 0; setInterval(() => { document.querySelector('small').style.opacity = 0.9 + 0.1 * Math.sin(x++ / 5); }, 100);
+</script>

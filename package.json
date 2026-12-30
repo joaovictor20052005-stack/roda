@@ -1,0 +1,24 @@
+{
+  "name": "roda",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Chamadas por link, grupos e uma IA que participa da conversa",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "desktop": "npm --prefix desktop start",
+    "test": "node --test test/servidor.test.js",
+    "test:e2e": "node test/e2e.mjs && node test/e2e-ia.mjs && node test/e2e-tela.mjs",
+    "test:escuta": "node test/e2e-escuta.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
