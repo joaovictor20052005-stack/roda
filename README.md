@@ -37,7 +37,9 @@
 
 ## 💡 Sobre o projeto
 
-A ideia era ter uma chamada de vídeo entre amigos em que a IA também participa: narrando um RPG, criando cenários ou comentando o que foi escrito no chat.
+A Roda nasceu de um problema real: eu queria jogar RPG com meus amigos e colocar a IA para narrar, mas tudo pedia API ou travava muito.
+
+A ideia, então, foi ter uma chamada de vídeo em que a IA também participa: narrando um RPG, criando cenários ou comentando o que foi escrito no chat.
 
 - **A chamada mora no computador de quem criou.** O app gera um link próprio, e ele só funciona enquanto a Roda está aberta.
 - **A IA é a que a pessoa já usa** (Claude, ChatGPT, Gemini ou outra). A janela dela é transmitida para todos, e só a pessoa dona mexe nela.
@@ -140,7 +142,7 @@ quem criou a chamada                              convidados
 - Os links usam o serviço gratuito da Cloudflare, feito para testes e **sem garantia de funcionamento**. Em 30/12/2026, um link novo levou quase 14 minutos para funcionar, por um [atraso do lado deles](https://github.com/cloudflare/cloudflared/issues/1835). A Roda só libera o botão de copiar quando o endereço já existe.
 - Não há servidor TURN: em redes de empresa ou no 4G/5G, algumas pessoas podem entrar e não ver nem ouvir as outras.
 - Não há login com senha. A identidade fica guardada no navegador ou no app.
-- O app é só para Windows. Os testes foram feitos com câmeras simuladas.
+- O app é só para Windows. Os testes automáticos usam câmeras simuladas.
 
 ## 🚀 Como rodar pelo código
 
