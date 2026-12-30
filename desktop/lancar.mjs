@@ -32,7 +32,7 @@ const notas = join(tmpdir(), `roda-notas-${process.pid}.md`);
 writeFileSync(notas, `${deste}
 
 ### Como instalar
-Já tem a Roda 0.2.0 ou mais nova? Abra o app e clique em **Atualizar**. Se não, baixe **Instalar-Roda.exe** abaixo e dê dois cliques.
+Já tem a Roda? Abra o app e clique em **Atualizar**. Se não, baixe **Instalar-Roda.exe** abaixo e dê dois cliques.
 Se aparecer "O Windows protegeu o computador", clique em **Mais informações › Executar assim mesmo**. O instalador não tem assinatura digital.
 
 SHA-256 do instalador: \`${createHash('sha256').update(exe).digest('hex')}\`

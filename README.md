@@ -163,7 +163,7 @@ Use uma pasta de caminho curto, como `C:\roda`, para gerar o instalador.
 2. Escreva o que mudou em [NOVIDADES.md](NOVIDADES.md).
 3. Rode `npm run lancar`. Ele monta o instalador e publica em `roda-releases`.
 
-Quem já tem a Roda 0.2.0 ou mais nova recebe o aviso ao abrir o app.
+Quem já tem a Roda recebe o aviso ao abrir o app.
 
 ### Testes
 
