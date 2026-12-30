@@ -5,7 +5,12 @@
   Pop $0
   ${if} $0 == 0
     Sleep 1500
-    nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}"`
+    ; Na atualização, este instalador é filho da Roda: com /T ele fecharia a si mesmo.
+    ${if} ${isUpdated}
+      nsExec::Exec `"$SYSDIR\taskkill.exe" /F /IM "${APP_EXECUTABLE_FILENAME}"`
+    ${else}
+      nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}"`
+    ${endif}
     Pop $0
     Sleep 500
   ${endif}

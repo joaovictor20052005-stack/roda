@@ -11,6 +11,7 @@ A Roda usa os programas e bibliotecas abaixo. Cada um continua sob a sua própri
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | Executa o modelo de voz | MIT |
 | [sharp](https://github.com/lovell/sharp) e libvips | Dependência do Transformers.js | Apache 2.0 e LGPL 3.0 ou mais nova |
 | [cloudflared](https://github.com/cloudflare/cloudflared) (Cloudflare) | Cria o link pela internet | Apache 2.0 (cópia em `desktop/recursos/LICENCA-cloudflared.txt`) |
+| [electron-updater](https://github.com/electron-userland/electron-builder) | Atualização automática | MIT |
 | [electron-builder](https://github.com/electron-userland/electron-builder) | Gera o instalador (só para compilar) | MIT |
 | [Playwright](https://github.com/microsoft/playwright) | Testes automáticos (só para desenvolver) | Apache 2.0 |
 

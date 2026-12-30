@@ -1,6 +1,6 @@
 {
   "name": "roda-desktop",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "main": "main.js",
@@ -9,7 +9,8 @@
     "instalador": "node montar.mjs"
   },
   "dependencies": {
-    "@huggingface/transformers": "^4.3.2"
+    "@huggingface/transformers": "^4.3.2",
+    "electron-updater": "^6.8.11"
   },
   "devDependencies": {
     "electron": "^45.8.2",

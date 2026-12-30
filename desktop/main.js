@@ -3,6 +3,7 @@ import { once } from 'node:events';
 import { join } from 'node:path';
 import { criarServidor } from '../server/index.js';
 import { criarTunel } from './link.js';
+import { criarAtualizador } from './atualizar.js';
 
 const aqui = import.meta.dirname;
 if (process.env.RODA_PERFIL) app.setPath('userData', process.env.RODA_PERFIL);
@@ -12,7 +13,7 @@ app.on('second-instance', () => { if (janela?.isMinimized()) janela.restore(); j
 
 // Só para os testes: usa um servidor que já está ligado.
 const servidorDeTeste = !app.isPackaged && process.env.RODA_SERVIDOR;
-let janela, ouvido, endereco, servidor, tunel;
+let janela, ouvido, endereco, servidor, tunel, atualizador;
 let escolhendoIa = false;
 
 // O servidor só atende este computador; quem é de fora chega pelo link.
@@ -49,6 +50,9 @@ ipcMain.handle('abrir-no-navegador', daRoda((v) => {
   if (url.protocol === 'https:' && url.hostname.endsWith('.trycloudflare.com')) shell.openExternal(url.href);
 }));
 ipcMain.handle('vai-escolher-ia', daRoda(() => { escolhendoIa = true; }));
+ipcMain.handle('atualizacao', daRoda(() => atualizador?.estado() ?? null));
+ipcMain.handle('baixar-atualizacao', daRoda(() => atualizador?.baixar()));
+ipcMain.handle('instalar-atualizacao', daRoda(() => atualizador?.instalar()));
 ipcMain.handle('transcrever', daRoda((audio) => transcrever(audio)));
 
 
@@ -131,6 +135,7 @@ app.whenReady().then(async () => {
     { label: 'Editar', submenu: [{ label: 'Recortar', role: 'cut' }, { label: 'Copiar', role: 'copy' }, { label: 'Colar', role: 'paste' }, { label: 'Selecionar tudo', role: 'selectAll' }] },
   ]));
   criarJanela();
+  atualizador = criarAtualizador({ aoMudar: (e) => { if (!janela.isDestroyed()) janela.webContents.send('atualizacao-mudou', e); } });
 });
 app.on('window-all-closed', () => app.quit());
 app.on('will-quit', () => tunel?.fechar());

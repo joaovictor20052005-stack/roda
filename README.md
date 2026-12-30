@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/joaovictor20052005-stack/roda/releases/latest/download/Instalar-Roda.exe"><b>⬇️ Baixar para Windows</b></a>
+  <a href="https://github.com/joaovictor20052005-stack/roda-releases/releases/latest/download/Instalar-Roda.exe"><b>⬇️ Baixar para Windows</b></a>
   ·
   <a href="#-o-que-ela-faz">O que ela faz</a>
   ·
@@ -50,6 +50,7 @@ A ideia era ter uma chamada de vídeo entre amigos em que a IA também participa
 - 💬 **Chat**, microfone, câmera e **transmissão de tela**.
 - 🤖 **Sua IA na chamada:** todos veem a janela e ouvem o som dela. Botões copiam o chat, as novidades ou um pedido para começar um RPG, prontos para colar na IA.
 - 👂 **Ouvir a conversa:** com a permissão de cada pessoa, a fala vira texto no próprio computador, e o áudio não é enviado para fora para ser transcrito.
+- 🔄 **Atualização automática:** quando existe versão nova, o app avisa na tela inicial. É só clicar em **Atualizar**.
 - 📱 **Celular:** a tela se adapta para quem entra pelo navegador do telefone.
 
 | Início | Pessoas na chamada |
@@ -71,7 +72,7 @@ A ideia era ter uma chamada de vídeo entre amigos em que a IA também participa
 
 ## 📥 Como instalar e usar
 
-1. Baixe o [**Instalar-Roda.exe**](https://github.com/joaovictor20052005-stack/roda/releases/latest/download/Instalar-Roda.exe) e dê dois cliques.
+1. Baixe o [**Instalar-Roda.exe**](https://github.com/joaovictor20052005-stack/roda-releases/releases/latest/download/Instalar-Roda.exe) e dê dois cliques.
    > O instalador não tem assinatura digital. Se aparecer "O Windows protegeu o computador", clique em **Mais informações › Executar assim mesmo**.
 2. Clique em **Começar uma chamada**, espere o link ficar pronto (de segundos a cerca de 15 minutos, conforme a Cloudflare) e clique em **Copiar link**.
 3. Mande para os amigos e aceite cada pedido de entrada.
@@ -90,6 +91,7 @@ A ideia era ter uma chamada de vídeo entre amigos em que a IA também participa
 | **Banco de dados** | SQLite, pelo módulo `node:sqlite` do próprio Node.js |
 | **App para Windows** | Electron 45, com instalador feito em electron-builder (NSIS) |
 | **Voz para texto** | Whisper (modelo base) rodando no computador com Transformers.js e ONNX Runtime |
+| **Atualizações** | electron-updater, com as versões em [roda-releases](https://github.com/joaovictor20052005-stack/roda-releases) |
 | **Link pela internet** | Cloudflare Quick Tunnels (`cloudflared`) |
 | **Testes** | `node:test` para o servidor e Playwright para chamadas completas |
 | **Ferramentas** | npm, Git, GitHub, GitHub CLI e Claude Code |
@@ -154,6 +156,14 @@ npm --prefix desktop run instalador  # gera dist/Instalar-Roda.exe
 ```
 
 Use uma pasta de caminho curto, como `C:\roda`, para gerar o instalador.
+
+### Lançar uma versão nova
+
+1. Aumente `version` em `desktop/package.json`.
+2. Escreva o que mudou em [NOVIDADES.md](NOVIDADES.md).
+3. Rode `npm run lancar`. Ele monta o instalador e publica em `roda-releases`.
+
+Quem já tem a Roda 0.2.0 ou mais nova recebe o aviso ao abrir o app.
 
 ### Testes
 

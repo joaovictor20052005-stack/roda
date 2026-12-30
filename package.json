@@ -1,6 +1,6 @@
 {
   "name": "roda",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Chamadas por link, grupos e uma IA que participa da conversa",
@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node server/index.js",
     "desktop": "npm --prefix desktop start",
+    "lancar": "node desktop/lancar.mjs",
     "test": "node --test test/servidor.test.js",
     "test:e2e": "node test/e2e.mjs && node test/e2e-ia.mjs && node test/e2e-tela.mjs",
     "test:escuta": "node test/e2e-escuta.mjs"

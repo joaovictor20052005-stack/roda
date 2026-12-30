@@ -76,6 +76,9 @@ input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 48px; backgr
 .faixas { display: grid; gap: 8px; flex: none; max-height: 45%; overflow: auto; }
 .faixa { display: flex; align-items: center; gap: 10px; background: var(--alta); border-radius: 24px; padding: 14px 20px; }
 .faixa p { flex: 1; color: var(--apagado); }
+.novidade { width: min(760px, 100% - 40px); margin: 4px auto 0; }
+.novidade:empty { display: none; }
+.novidade progress { width: 140px; accent-color: var(--ia); }
 .faixa strong { color: var(--ia); font-weight: 600; }
 .grade { min-height: 0; min-width: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
 .grade > * { grid-column: span 2; }

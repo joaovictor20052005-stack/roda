@@ -73,6 +73,27 @@ function abrirLink(v) {
   desktop.abrirNoNavegador(url.href); // grupos de outra pessoa abrem no navegador
 }
 
+// Só no app instalado: avisa na tela inicial quando existe uma versão nova.
+const novidade = h('div', { classe: 'novidade', role: 'status' });
+let atualizacao = null;
+function mostrarNovidade(e) {
+  atualizacao = e;
+  const versao = h('strong', {}, `Roda ${e?.versao}`);
+  const botao = (texto, f) => h('button', { classe: 'principal', onclick: f }, texto);
+  novidade.replaceChildren(...!e ? [] : [h('div', { classe: 'faixa' }, ...{
+    tem: () => [h('p', {}, 'Tem versão nova: ', versao), botao('Atualizar', () => desktop.baixarAtualizacao())],
+    baixando: () => [h('p', {}, 'Baixando ', versao, `… ${e.por}%`), h('progress', { max: 100, value: e.por, 'aria-label': 'Progresso da atualização' })],
+    pronta: () => [h('p', {}, versao, ' está pronta. A Roda fecha e abre de novo em instantes.'), botao('Reiniciar e atualizar', () => desktop.instalarAtualizacao())],
+    erro: () => [h('p', {}, 'Não consegui baixar a atualização. Confira sua internet.'), botao('Tentar de novo', () => desktop.baixarAtualizacao())],
+  }[e.fase]())]);
+}
+desktop?.aoMudarAtualizacao?.((e) => {
+  const acabou = atualizacao?.fase === 'baixando' && e?.fase === 'pronta';
+  mostrarNovidade(e);
+  if (acabou && !sala) desktop.instalarAtualizacao(); // no meio de uma chamada, espera a pessoa voltar ao início
+});
+desktop?.atualizacao?.().then((e) => { if (e) mostrarNovidade(e); });
+
 const comecar = tentar(async () => ir(`/s/${(await api('salas', { metodo: 'POST' })).codigo}`));
 
 async function inicio() {
@@ -86,6 +107,7 @@ async function inicio() {
         classe: 'pilula', onsubmit: tentar(() => abrirLink(link.value.trim())),
       }, icone('teclado'), link, h('button', {}, 'Entrar')),
       h('button', { classe: 'perfil', title: 'Trocar nome', onclick: pedirNome }, h('span', {}, eu.nome), h('span', { classe: `bolinha cor-${corDe(eu.nome)}`, 'aria-hidden': 'true' }, eu.nome[0].toUpperCase()))),
+    novidade,
     h('section', { classe: 'chamar' },
       h('img', { src: '/roda.svg', alt: '' }),
       h('h2', {}, 'Chame a galera para a roda'),
